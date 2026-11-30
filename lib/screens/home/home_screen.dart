@@ -1,6 +1,13 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
-import '../base/res/styles/app_styles.dart';
+import '../../../base/res/styles/app_styles.dart';
+import '../../../base/widgets/app_double_text.dart';
+import '../../../base/widgets/ticket_view.dart';
+import '../../base//utils/all_json.dart';
+import 'widgets/hotel.dart';
+import '../../base/utils/app_routes.dart';
+import '../../base/res/media.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -28,7 +35,6 @@ class HomeScreen extends StatelessWidget {
                         Text("Book Tickets", style: AppStyles.headlineStyle1),
                       ],
                     ),
-                    // Image container box
                     Container(
                       width: 50,
                       height: 50,
@@ -36,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                         image: const DecorationImage(
                           fit: BoxFit.cover,
-                          image: AssetImage("assets/images/memeMA.jpg"),
+                          image: AssetImage(AppMedia.user),
                         ),
                       ),
                     ),
@@ -50,16 +56,49 @@ class HomeScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                     color: const Color(0xFFF4F6FD),
                   ),
-                  child: Row(
+                  child: const Row(
                     children: [
-                      // Replace the search icon:
                       Icon(
                         Icons.search,
-                        color: Color(0xFFBFC205),
-                      ),
+                        color: Color(0xFFBFC205)),
                       SizedBox(width: 10),
                       Text("Search"),
                     ],
+                  ),
+                ),
+                const SizedBox(height: 40),
+                AppDoubleText(
+                  bigText: "Upcoming Flights",
+                  smallText: "View all",
+                  func: () => Navigator.pushNamed(context, AppRoutes.allTickets),
+                ),
+                const SizedBox(height: 20),
+
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: ticketList
+                        .take(2)
+                        .map((singleTicket) => TicketView(ticket: singleTicket))
+                        .toList(),
+                  ),
+                ),
+                const SizedBox(height: 40),
+
+                AppDoubleText(
+                  bigText: 'Hotels',
+                  smallText: 'View all',
+                  func: () => Navigator.pushNamed(context, AppRoutes.allHotels),
+                ),
+                const SizedBox(height: 20),
+
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: hotelList
+                        .take(2)
+                        .map((singleHotel) => Hotel(hotel: singleHotel))
+                        .toList(),
                   ),
                 ),
               ],
